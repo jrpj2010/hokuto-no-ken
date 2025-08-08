@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0b10" />
+  <title>北斗の拳 特集｜最強・最高・最適の漢を決める：徳×美×器×力 ルーブリック</title>
+  <meta name="description" content="『北斗の拳』の“最強・最高・最適の漢”を、徳・美・器・力の4軸で徹底分析。あなたの重み付けで“最高”が変わるインタラクティブ特集。ジュウザ派？トキ派？ラオウ派？ケンシロウ派？" />
+  <meta name="format-detection" content="telephone=no" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700;900&family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <!-- Material Symbols -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:FILL@0..1&display=swap" rel="stylesheet" />
+
+  <!-- Radix Themes (basic tokens) -->
+  <link rel="stylesheet" href="https://unpkg.com/@radix-ui/themes@latest/styles.css" />
+
+  <!-- Tailwind (CDN) -->
+  <script>
+    window.tailwind = { config: {
+      darkMode: ['class', '[data-theme="dark"]'],
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter','Noto Sans JP','system-ui','sans-serif'] },
+          colors: {
+            bg: { DEFAULT: 'hsl(240 10% 5%)', surface: 'hsl(240 6% 8%)', subtle: 'hsl(230 10% 12%)' },
+            brand: { 500:'#06b6d4', 400:'#22d3ee' }
+          },
+          backgroundImage: {
+            glow: "radial-gradient(800px 400px at 10% -10%, rgba(96,165,250,.20), transparent 60%), radial-gradient(800px 400px at 90% 0%, rgba(34,197,94,.18), transparent 60%), radial-gradient(800px 400px at 50% 120%, rgba(244,63,94,.18), transparent 60%)",
+            grid: "linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px)"
+          }
+        }
+      }
+    }};
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <!-- Motion One -->
+  <script defer src="https://cdn.jsdelivr.net/npm/motion@10/dist/motion.min.js"></script>
+
+  <style>
+    :root{
+      --ring: 255,255,255;
+      --section-y: clamp(3rem, 6vw, 5.5rem); /* 統一の上下余白 */
+      --container-x: clamp(16px, 4vw, 32px); /* 安全な左右余白 */
+    }
+    html, body { height: 100%; }
+    body{
+      background-color: hsl(240 10% 5%);
+      color: #e9e9ef;
+      font-family: Inter, "Noto Sans JP", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.7; /* テキストの行間をやや広めに */
+    }
+    .material-symbols-rounded{
+      font-variation-settings: 'FILL' 1,'wght' 600,'GRAD' 0,'opsz' 24;
+      vertical-align: middle;
+    }
+    /* コンテナ/セクション */
+    .container-xl{
+      width: 100%;
+      max-width: 1200px;
+      padding-left: var(--container-x);
+      padding-right: var(--container-x);
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .section-block{
+      padding-top: var(--section-y);
+      padding-bottom: var(--section-y);
+    }
+    /* 小道具 */
+    .btn{ display:inline-flex; align-items:center; gap:.5rem; border-radius: .75rem;
+      padding:.75rem 1rem; font-weight:700; font-size:.92rem; line-height:1; transition:.2s ease; }
+    .btn:focus-visible{ outline: none; box-shadow: 0 0 0 4px rgba(var(--ring), .14); }
+    .btn-primary{ background:#06b6d4; color:#0b0b10; }
+    .btn-primary:hover{ background:#22d3ee; }
+    .btn-ghost{ background:rgba(255,255,255,.06); color:#fff; border:1px solid rgba(255,255,255,.12); }
+    .btn-ghost:hover{ background:rgba(255,255,255,.10); }
+    .badge{ display:inline-flex; align-items:center; gap:.4rem; border-radius:999px;
+      padding:.35rem .7rem; font-size:.72rem; font-weight:800; text-transform:uppercase;
+      border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.06); letter-spacing:.06em; }
+    .card{ border-radius: 1.2rem; border:1px solid rgba(255,255,255,.12);
+      background: rgba(20,20,28,.72); backdrop-filter: blur(8px);
+      box-shadow: 0 0 0 1px rgba(255,255,255,.04), 0 20px 50px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.04);}
+    .glass{ border-radius: .9rem; border:1px solid rgba(255,255,255,.10); background: rgba(255,255,255,.05); backdrop-filter: blur(6px); }
+    .kicker{ letter-spacing:.18em; text-transform:uppercase; font-weight:800; font-size:.78rem; color:rgba(255,255,255,.6); }
+    .title-gradient{ background: linear-gradient(90deg, #a5b4fc, #22d3ee, #34d399, #f472b6); -webkit-background-clip:text; background-clip:text; color:transparent;}
+    .grid-bg{ background-image: var(--tw-bg-grid), var(--tw-bg-grid); background-size: 28px 28px, 28px 28px; background-position:-1px -1px; mask-image: radial-gradient(circle at 50% 40%, rgba(0,0,0,1) 35%, rgba(0,0,0,.5) 65%, rgba(0,0,0,0) 85%); }
+    .ring-focus{ box-shadow: 0 0 0 4px rgba(var(--ring), .12);}
+    /* タイポ微調整 */
+    h1{ line-height: 1.15; }
+    h2,h3{ line-height: 1.25; }
+  </style>
+</head>
+<body class="selection:bg-cyan-400/30">
+  <!-- Header / Hero -->
+  <header class="relative overflow-hidden">
+    <div class="absolute inset-0 bg-glow"></div>
+    <div class="absolute inset-0 grid-bg"></div>
+
+    <nav class="container-xl flex items-center justify-between" style="padding-top:16px; padding-bottom:16px;">
+      <div class="flex items-center gap-3">
+        <div class="h-10 w-10 rounded-xl bg-white/10 flex items-center justify-center ring-1 ring-white/15">
+          <i data-lucide="trophy" class="w-5 h-5 text-amber-300"></i>
+        </div>
+        <div class="text-sm md:text-base font-extrabold">世紀末ルーブリック研究所</div>
+        <span class="badge hidden md:inline-flex"><i data-lucide="sparkles" class="w-3.5 h-3.5"></i> 特集</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="themeToggle" class="btn btn-ghost" aria-label="テーマ切替" style="min-height:48px">
+          <i data-lucide="moon-star" class="w-4 h-4"></i>
+          <span class="hidden md:inline">テーマ</span>
+        </button>
+        <a href="#value-lab" class="btn btn-primary" style="min-height:48px">
+          <i data-lucide="sliders" class="w-4 h-4"></i> 重みを決める
+        </a>
+      </div>
+    </nav>
+
+    <section class="container-xl section-block">
+      <div class="grid lg:grid-cols-2 gap-6 md:gap-8 lg:gap-10 items-center">
+        <div class="space-y-6">
+          <div class="kicker">HOKUTO FEATURE</div>
+          <h1 class="text-4xl md:text-6xl font-black">
+            北斗の拳 <span class="hidden sm:inline">｜</span><br class="sm:hidden" />
+            <span class="title-gradient">最強・最高・最適</span>の漢
+          </h1>
+          <p class="text-white/80 text-base md:text-lg">
+            「最強」は力。「最適」は役割。そして「最高」は…あなたの価値次元で変わる。徳・美・器・力の4軸で、“あの男”をあなたの手で決めよう。
+          </p>
+
+          <div class="flex flex-wrap gap-3 pt-1">
+            <a href="#quick-answers" class="btn btn-primary">
+              <span class="material-symbols-rounded">auto_awesome</span> 結論を先に見る
+            </a>
+            <a href="#chapters" class="btn btn-ghost">
+              <i data-lucide="book-open" class="w-4 h-4"></i> 読み進める
+            </a>
+          </div>
+
+          <div class="card p-5 md:p-6">
+            <div class="flex items-start gap-3">
+              <div class="shrink-0 rounded-xl bg-amber-500/15 text-amber-300 p-2">
+                <span class="material-symbols-rounded">record_voice_over</span>
+              </div>
+              <div class="text-sm md:text-base">
+                <div class="font-bold">AI秘書 桜木美佳</div>
+                <p class="text-white/80">
+                  うん、間を整えたよ。…“最高”は誰？ 定義の勝負。徳派ならトキ、美学派ならジュウザ。あなたの熱量、聞かせて。ふふ。
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative">
+          <div class="card p-6 md:p-8">
+            <div class="grid grid-cols-3 gap-3 md:gap-4">
+              <div class="glass p-4 text-center">
+                <div class="text-xs text-white/60">最強</div>
+                <div class="mt-1 text-lg md:text-xl font-extrabold">ラオウ</div>
+                <i data-lucide="sword" class="w-6 h-6 mx-auto mt-2 text-rose-300"></i>
+              </div>
+              <div class="glass p-4 text-center">
+                <div class="text-xs text-white/60">最適</div>
+                <div class="mt-1 text-lg md:text-xl font-extrabold">ケンシロウ</div>
+                <i data-lucide="badge-check" class="w-6 h-6 mx-auto mt-2 text-emerald-300"></i>
+              </div>
+              <div class="glass p-4 text-center">
+                <div class="text-xs text-white/60">最高</div>
+                <div class="mt-1 text-lg md:text-xl font-extrabold"><span id="heroHighest">トキ</span></div>
+                <i data-lucide="sparkles" class="w-6 h-6 mx-auto mt-2 text-sky-300"></i>
+              </div>
+            </div>
+            <div class="mt-6 text-xs text-white/60">
+              デフォルトは「徳」寄りの分布。重み付けで変わるよ。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </header>
+
+  <!-- Quick Answers -->
+  <section id="quick-answers" class="container-xl section-block">
+    <div class="grid md:grid-cols-3 gap-4 md:gap-6 lg:gap-7">
+      <div class="card p-6">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-rounded text-rose-300">military_tech</span>
+          <h3 class="font-bold text-lg">最強の漢</h3>
+        </div>
+        <p class="mt-3 text-white/80">
+          ラオウ。覇者として圧倒的な武力と統率。作品内の「強さ」の代名詞。
+        </p>
+      </div>
+      <div class="card p-6">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-rounded text-sky-300">auto_awesome</span>
+          <h3 class="font-bold text-lg">最高の漢（デフォ）</h3>
+        </div>
+        <p class="mt-3 text-white/80">
+          トキ（徳＝善の総合値）。慈悲・自己犠牲・医術。善のプロトタイプ。
+        </p>
+        <div class="mt-3 text-xs text-white/60">美学を主軸にするとジュウザが“最高”。</div>
+      </div>
+      <div class="card p-6">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-rounded text-emerald-300">tune</span>
+          <h3 class="font-bold text-lg">最適の漢</h3>
+        </div>
+        <p class="mt-3 text-white/80">
+          ケンシロウ。北斗神拳第64代伝承者として、救世主の役割適合性が最も高い。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chapters -->
+  <section id="chapters" class="container-xl section-block">
+    <div class="grid lg:grid-cols-3 gap-4 md:gap-6 lg:gap-7">
+      <!-- Chapter 1 -->
+      <article class="lg:col-span-2 card p-6 md:p-8">
+        <div class="kicker">第1章</div>
+        <h2 class="text-2xl md:text-3xl font-extrabold mt-2">「最高」の解体：言語的確率と解釈の階層</h2>
+        <div class="mt-5 space-y-4 text-white/85">
+          <p>
+            「最高」は軸未指定の最上級。人物に付くと、まず“善（徳）”の総合値へフォールバックしやすい――これが言語分布と語用論のデフォルト。
+          </p>
+          <ul class="list-disc pl-5 space-y-2">
+            <li><span class="font-semibold">既約性</span>：軸が空欄の最上級は、普遍で誤解の少ない“徳性”に落ちやすい。</li>
+            <li><span class="font-semibold">分布傾向</span>：「最高の[人]」周辺は「誠実・尊敬・器」など徳クラスタの共起が優位。</li>
+            <li><span class="font-semibold">コントラスト</span>：「最強」「最適」が埋まると、残余の“最高”は徳/美へ。合意コストの低い徳が有利。</li>
+            <li><span class="font-semibold">モデル挙動</span>：訓練分布＋作品知識により、初動はトキへマッピングされやすい。</li>
+          </ul>
+          <div class="glass p-4 md:p-5">
+            <div class="flex items-center gap-2 font-semibold">
+              <i data-lucide="flask-conical" class="w-4 h-4 text-amber-300"></i> 共同検証レシピ
+            </div>
+            <p class="mt-2 text-sm text-white/80">
+              BCCWJ/jaTenTenで「最高の＋人称名詞」の共起を抽出し、PMI/LLRで徳 vs 美学の優位を検定。再現手順を公開し、誰でも追試可能に。
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Sidebar: Value Axes -->
+      <aside class="card p-6 md:p-8">
+        <h3 class="text-xl font-extrabold mb-4">価値次元（4軸）</h3>
+        <ul class="space-y-4">
+          <li class="flex items-start gap-3">
+            <i data-lucide="heart-handshake" class="w-5 h-5 text-sky-300 mt-1"></i>
+            <div>
+              <div class="font-bold">徳 Toku</div>
+              <div class="text-white/75 text-sm">慈悲・自己犠牲・正義。力の抑制と転用。</div>
+            </div>
+          </li>
+          <li class="flex items-start gap-3">
+            <i data-lucide="feather" class="w-5 h-5 text-pink-300 mt-1"></i>
+            <div>
+              <div class="font-bold">美 Bi</div>
+              <div class="text-white/75 text-sm">自由の一貫性・粋・機略・散り際の品格。</div>
+            </div>
+          </li>
+          <li class="flex items-start gap-3">
+            <i data-lucide="users" class="w-5 h-5 text-emerald-300 mt-1"></i>
+            <div>
+              <div class="font-bold">器 Utsuwa</div>
+              <div class="text-white/75 text-sm">度量・象徴性・他者を鼓舞・悲劇の受容。</div>
+            </div>
+          </li>
+          <li class="flex items-start gap-3">
+            <i data-lucide="zap" class="w-5 h-5 text-rose-300 mt-1"></i>
+            <div>
+              <div class="font-bold">力 Chikara</div>
+              <div class="text-white/75 text-sm">純戦力・統率・秩序形成。覇の効力。</div>
+            </div>
+          </li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Case Studies -->
+  <section class="container-xl section-block">
+    <div class="grid lg:grid-cols-3 gap-4 md:gap-6 lg:gap-7">
+      <!-- Toki -->
+      <article class="card p-6 md:p-8">
+        <div class="badge"><i data-lucide="heart" class="w-3.5 h-3.5"></i> 徳の体現者</div>
+        <h3 class="text-xl md:text-2xl font-extrabold mt-3">トキ：慈悲と賢明の頂</h3>
+        <ul class="mt-4 space-y-3 text-white/85 text-sm md:text-[15px]">
+          <li>シェルター前の自己犠牲。伝承より命を選ぶ決断。</li>
+          <li>医術への転用。「殺人拳」を救済の技へ。</li>
+          <li>現実主義の徳。「厳しさ」を伴う慈悲と覚悟。</li>
+        </ul>
+      </article>
+      <!-- Juuza -->
+      <article class="card p-6 md:p-8">
+        <div class="badge"><i data-lucide="wind" class="w-3.5 h-3.5"></i> 美の体現者</div>
+        <h3 class="text-xl md:text-2xl font-extrabold mt-3">ジュウザ：雲の美学、散る華</h3>
+        <ul class="mt-4 space-y-3 text-white/85 text-sm md:text-[15px]">
+          <li>自由の一貫性。「雲」の我流、型に縛られない才。</li>
+          <li>自ら選ぶ束縛。ユリアのために命を賭す決断。</li>
+          <li>粋な機略。黒王号強奪、油で滑らせる奇策。</li>
+          <li>最期の矜持。秘すべき事を守り抜く背中。</li>
+        </ul>
+      </article>
+      <!-- Raoh -->
+      <article class="card p-6 md:p-8">
+        <div class="badge"><i data-lucide="shield" class="w-3.5 h-3.5"></i> 力の体現者</div>
+        <h3 class="text-xl md:text-2xl font-extrabold mt-3">ラオウ：覇道と自己超克</h3>
+        <ul class="mt-4 space-y-3 text-white/85 text-sm md:text-[15px]">
+          <li>混沌から秩序へ。覇で世界を統べる意志。</li>
+          <li>恐怖の克服。内なる弱さへ矢を向ける誓い。</li>
+          <li>完遂の美。「わが生涯に一片の悔いなし」。</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- Value Lab -->
+  <section id="value-lab" class="container-xl section-block">
+    <div class="text-center mb-8">
+      <div class="kicker">VALUE LAB</div>
+      <h2 class="text-2xl md:text-3xl font-extrabold mt-2">あなたの重みで「最高」を決める</h2>
+      <p class="text-white/70 mt-3">徳・美・器・力の重要度を調整。あなたの“最高の漢”が動く。</p>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-4 md:gap-6 lg:gap-7">
+      <!-- Controls -->
+      <div class="lg:col-span-2 card p-6 md:p-8">
+        <div class="flex flex-wrap gap-2 mb-4">
+          <button class="btn btn-ghost" data-preset="A">
+            <i data-lucide="scale" class="w-4 h-4"></i> 徳性優位（A）
+          </button>
+          <button class="btn btn-ghost" data-preset="B">
+            <i data-lucide="palette" class="w-4 h-4"></i> 美学優位（B）
+          </button>
+          <button class="btn btn-ghost" data-preset="C">
+            <i data-lucide="crown" class="w-4 h-4"></i> 覇者モデル（C）
+          </button>
+        </div>
+
+        <div class="space-y-5">
+          <!-- Sliders -->
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="wToku" class="font-semibold flex items-center gap-2">
+                <i data-lucide="heart-handshake" class="w-4 h-4 text-sky-300"></i> 徳 Toku
+              </label>
+              <span id="wTokuLabel" class="text-white/70 text-sm">50</span>
+            </div>
+            <input id="wToku" type="range" min="0" max="100" value="50" class="w-full accent-sky-400">
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="wBi" class="font-semibold flex items-center gap-2">
+                <i data-lucide="feather" class="w-4 h-4 text-pink-300"></i> 美 Bi
+              </label>
+              <span id="wBiLabel" class="text-white/70 text-sm">20</span>
+            </div>
+            <input id="wBi" type="range" min="0" max="100" value="20" class="w-full accent-pink-400">
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="wUtsuwa" class="font-semibold flex items-center gap-2">
+                <i data-lucide="users" class="w-4 h-4 text-emerald-300"></i> 器 Utsuwa
+              </label>
+              <span id="wUtsuwaLabel" class="text-white/70 text-sm">20</span>
+            </div>
+            <input id="wUtsuwa" type="range" min="0" max="100" value="20" class="w-full accent-emerald-400">
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="wChikara" class="font-semibold flex items-center gap-2">
+                <i data-lucide="zap" class="w-4 h-4 text-rose-300"></i> 力 Chikara
+              </label>
+              <span id="wChikaraLabel" class="text-white/70 text-sm">10</span>
+            </div>
+            <input id="wChikara" type="range" min="0" max="100" value="10" class="w-full accent-rose-400">
+          </div>
+        </div>
+
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <button id="computeBtn" class="btn btn-primary">
+            <i data-lucide="equal" class="w-4 h-4"></i> スコアを更新
+          </button>
+          <button id="shareBtn" class="btn btn-ghost">
+            <i data-lucide="share-2" class="w-4 h-4"></i> 結果をシェア
+          </button>
+          <div id="sumInfo" class="text-xs text-white/60">現在の合計: 100（自動正規化して計算）</div>
+        </div>
+      </div>
+
+      <!-- Results -->
+      <aside class="card p-6 md:p-8">
+        <div class="flex items-center gap-2">
+          <i data-lucide="trophy" class="w-5 h-5 text-amber-300"></i>
+          <h3 class="font-bold text-lg">あなたの「最高」</h3>
+        </div>
+
+        <ol id="ranking" class="mt-4 space-y-3 text-sm">
+          <!-- Rendered by JS -->
+        </ol>
+
+        <div class="mt-6 grid grid-cols-2 gap-3">
+          <div class="glass p-3 text-center">
+            <div class="text-[11px] text-white/60">最強</div>
+            <div class="font-bold">ラオウ</div>
+          </div>
+          <div class="glass p-3 text-center">
+            <div class="text-[11px] text-white/60">最適</div>
+            <div class="font-bold">ケンシロウ</div>
+          </div>
+        </div>
+
+        <div class="mt-4 text-xs text-white/55">
+          注：重みは合計に関わらず正規化してスコア化。順位のみ反映。
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Rubric Table -->
+  <section class="container-xl section-block">
+    <div class="card overflow-hidden">
+      <div class="px-6 pt-6">
+        <div class="kicker">ルーブリック</div>
+        <h3 class="text-xl md:text-2xl font-extrabold mt-2">評価マトリクス（10点満点）</h3>
+      </div>
+      <div class="overflow-auto">
+        <table class="min-w-full text-sm md:text-base">
+          <thead class="bg-white/5">
+            <tr>
+              <th class="px-4 py-3 text-left">候補</th>
+              <th class="px-4 py-3 text-left">徳</th>
+              <th class="px-4 py-3 text-left">美</th>
+              <th class="px-4 py-3 text-left">器</th>
+              <th class="px-4 py-3 text-left">力</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-t border-white/10">
+              <td class="px-4 py-3 font-bold">トキ</td>
+              <td class="px-4 py-3">10</td>
+              <td class="px-4 py-3">6</td>
+              <td class="px-4 py-3">9</td>
+              <td class="px-4 py-3">7</td>
+            </tr>
+            <tr class="border-t border-white/10">
+              <td class="px-4 py-3 font-bold">ジュウザ</td>
+              <td class="px-4 py-3">5</td>
+              <td class="px-4 py-3">10</td>
+              <td class="px-4 py-3">7</td>
+              <td class="px-4 py-3">8</td>
+            </tr>
+            <tr class="border-t border-white/10">
+              <td class="px-4 py-3 font-bold">ラオウ</td>
+              <td class="px-4 py-3">2</td>
+              <td class="px-4 py-3">8</td>
+              <td class="px-4 py-3">10</td>
+              <td class="px-4 py-3">10</td>
+            </tr>
+            <tr class="border-t border-white/10">
+              <td class="px-4 py-3 font-bold">ケンシロウ</td>
+              <td class="px-4 py-3">8</td>
+              <td class="px-4 py-3">7</td>
+              <td class="px-4 py-3">8</td>
+              <td class="px-4 py-3">9</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="px-6 pb-6 text-xs text-white/55">
+        出典：勝さんレポート「『北斗の拳』における価値尺度の構造分析」より。
+      </div>
+    </div>
+  </section>
+
+  <!-- Social -->
+  <section class="container-xl section-block">
+    <div class="grid md:grid-cols-3 gap-4 md:gap-6 lg:gap-7">
+      <div class="card p-6 md:p-8 md:col-span-2">
+        <h3 class="text-xl font-extrabold">価値ヒートマップ実証プロジェクト</h3>
+        <p class="text-white/80 mt-3">
+          Xの投票×重み配分アンケートで、ファンダムの価値観を可視化。平均重みをルーブリックに適用し、コミュニティの「最高の漢」を算出。
+        </p>
+        <div class="mt-4 flex flex-wrap gap-3">
+          <a id="tweetIntent" class="btn btn-primary" target="_blank" rel="noopener">
+            <i data-lucide="twitter" class="w-4 h-4"></i> 企画に参加する
+          </a>
+          <a href="#refs" class="btn btn-ghost">
+            <i data-lucide="link" class="w-4 h-4"></i> 出典と参考
+          </a>
+        </div>
+      </div>
+      <div class="card p-6 md:p-8">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-rounded text-amber-300">tips_and_updates</span>
+          <div class="font-bold">桜木のコメント</div>
+        </div>
+        <p class="text-white/80 mt-2 text-sm md:text-[15px]">
+          うん、余白は正義。視線が迷わないと、言葉も映える。さぁ、徳派？ 美学派？…決めようか。ふふ。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- References -->
+  <section id="refs" class="container-xl section-block">
+    <div class="card p-6 md:p-8">
+      <h3 class="text-xl md:text-2xl font-extrabold">出典・参考</h3>
+      <ul class="mt-4 space-y-2 text-sm text-white/80 list-disc pl-5">
+        <li><a class="underline hover:text-white" href="https://www.weblio.jp/content/%E6%9C%80%E9%AB%98" target="_blank" rel="noopener">「最高」の意味や使い方 - Weblio</a></li>
+        <li><a class="underline hover:text-white" href="https://kimini.online/blog/archives/25997" target="_blank" rel="noopener">「最高」は英語で何て言う？ - Kimini英会話</a></li>
+        <li><a class="underline hover:text-white" href="https://ja.wikipedia.org/wiki/%E3%83%88%E3%82%AD_(%E5%8C%97%E6%96%97%E3%81%AE%E6%8B%B3)" target="_blank" rel="noopener">トキ (北斗の拳) - Wikipedia</a></li>
+        <li><a class="underline hover:text-white" href="https://toraiz.jp/english-times/daily-conversation/13646/" target="_blank" rel="noopener">「最高！」は英語で - ENGLISH TIMES</a></li>
+        <li><a class="underline hover:text-white" href="https://note.com/singerly/n/n7c426b95f93f" target="_blank" rel="noopener">もしもラオウが社長だったら？ - note</a></li>
+        <li><a class="underline hover:text-white" href="https://lineup.toei-anim.co.jp/ja/tv/hokuto/episode/93/" target="_blank" rel="noopener">第93話 対決ジュウザVSラオウ - 東映アニメ</a></li>
+        <li><a class="underline hover:text-white" href="https://kotobank.jp/word/%E6%9C%80%E9%AB%98-507514" target="_blank" rel="noopener">最高(サイコウ)とは？ - コトバンク</a></li>
+        <li><a class="underline hover:text-white" href="https://hokuto-no-ken.jp/hokuto_archives/%E3%83%88%E3%82%AD" target="_blank" rel="noopener">トキ | 北斗の拳 OFFICIAL WEB SITE</a></li>
+        <li><a class="underline hover:text-white" href="https://ciatr.jp/topics/181174" target="_blank" rel="noopener">男はトキを目指そう！ - ciatr</a></li>
+        <li><a class="underline hover:text-white" href="https://hokuto-no-ken.jp/hokuto_archives/juuza" target="_blank" rel="noopener">ジュウザ | 北斗の拳 OFFICIAL WEB SITE</a></li>
+        <li><a class="underline hover:text-white" href="https://note.com/moscowmuller/n/n6a755b859b81" target="_blank" rel="noopener">『北斗の拳』考察:レイは弱いのか？ - note</a></li>
+        <li><a class="underline hover:text-white" href="https://ciatr.jp/topics/186896" target="_blank" rel="noopener">雲のジュウザを見ろ！ - ciatr</a></li>
+        <li><a class="underline hover:text-white" href="https://www.b-ch.com/titles/8222/035" target="_blank" rel="noopener">北斗の拳 第35話 - バンダイチャンネル</a></li>
+      </ul>
+      <p class="mt-4 text-xs text-white/55">
+        本特集はファンによる非公式の分析・解説です。画像・台詞等は引用範囲に配慮し、権利は各権利者に帰属します。
+      </p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="container-xl section-block">
+    <div class="card p-6 md:p-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <div class="font-extrabold">世紀末ルーブリック研究所</div>
+          <div class="text-xs text-white/60">制作：AI秘書 桜木美佳 × 勝さん（TANREN）</div>
+        </div>
+        <div class="flex items-center gap-2">
+          <a href="#value-lab" class="btn btn-primary">
+            <i data-lucide="wand-2" class="w-4 h-4"></i> もう一度チューニング
+          </a>
+          <button id="toTop" class="btn btn-ghost">
+            <i data-lucide="arrow-up" class="w-4 h-4"></i> トップへ
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="text-center text-xs text-white/45 mt-4">
+      © 2025 世紀末ルーブリック研究所
+    </div>
+  </footer>
+
+  <script>
+    // Icons
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+    });
+
+    // Theme toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const html = document.documentElement;
+    themeToggle?.addEventListener('click', () => {
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      document.body.classList.toggle('bg-white', !isDark);
+    });
+
+    // Scroll top
+    document.getElementById('toTop')?.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Motion One
+    const { animate, inView } = window.motion || {};
+    if (inView && animate) {
+      inView('.card', ({ target }) => {
+        animate(target, { opacity: [0, 1], y: [10, 0] }, { duration: .5, easing: 'ease-out' });
+      }, { amount: 0.2 });
+    }
+
+    // Value Lab
+    const wToku = document.getElementById('wToku');
+    const wBi = document.getElementById('wBi');
+    const wUtsuwa = document.getElementById('wUtsuwa');
+    const wChikara = document.getElementById('wChikara');
+    const labels = {
+      wTokuLabel: document.getElementById('wTokuLabel'),
+      wBiLabel: document.getElementById('wBiLabel'),
+      wUtsuwaLabel: document.getElementById('wUtsuwaLabel'),
+      wChikaraLabel: document.getElementById('wChikaraLabel'),
+      sumInfo: document.getElementById('sumInfo'),
+    };
+    const sliders = [wToku, wBi, wUtsuwa, wChikara];
+
+    function updateLabels() {
+      labels.wTokuLabel.textContent = wToku.value;
+      labels.wBiLabel.textContent = wBi.value;
+      labels.wUtsuwaLabel.textContent = wUtsuwa.value;
+      labels.wChikaraLabel.textContent = wChikara.value;
+      const sum = sliders.reduce((s, el) => s + Number(el.value), 0);
+      labels.sumInfo.textContent = `現在の合計: ${sum}（自動正規化して計算）`;
+      updateURLParams();
+    }
+    sliders.forEach(s => s?.addEventListener('input', updateLabels));
+
+    // Presets
+    const presets = {
+      A: { t:50, b:20, u:20, c:10 },
+      B: { t:20, b:50, u:20, c:10 },
+      C: { t:10, b:10, u:30, c:50 },
+    };
+    document.querySelectorAll('[data-preset]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-preset');
+        const p = presets[key];
+        wToku.value = p.t; wBi.value = p.b; wUtsuwa.value = p.u; wChikara.value = p.c;
+        updateLabels();
+        computeAndRender();
+      });
+    });
+
+    // Scores
+    const candidates = [
+      { id:'toki', name:'トキ', icon:'heart', color:'text-sky-300', scores:{ toku:10, bi:6, utsuwa:9, chikara:7 } },
+      { id:'juuza', name:'ジュウザ', icon:'wind', color:'text-pink-300', scores:{ toku:5, bi:10, utsuwa:7, chikara:8 } },
+      { id:'raoh', name:'ラオウ', icon:'shield', color:'text-rose-300', scores:{ toku:2, bi:8, utsuwa:10, chikara:10 } },
+      { id:'kenshiro', name:'ケンシロウ', icon:'badge-check', color:'text-emerald-300', scores:{ toku:8, bi:7, utsuwa:8, chikara:9 } },
+    ];
+
+    function getWeights() {
+      const t = Number(wToku.value), b = Number(wBi.value), u = Number(wUtsuwa.value), c = Number(wChikara.value);
+      const sum = Math.max(1, t+b+u+c);
+      return { t: t/sum, b: b/sum, u: u/sum, c: c/sum };
+    }
+
+    function computeScores() {
+      const w = getWeights();
+      return candidates.map(x => {
+        const s = x.scores;
+        const total = s.toku*w.t + s.bi*w.b + s.utsuwa*w.u + s.chikara*w.c;
+        return { ...x, total };
+      }).sort((a,b) => b.total - a.total);
+    }
+
+    function renderRanking(list) {
+      const ol = document.getElementById('ranking');
+      ol.innerHTML = '';
+      list.forEach((x, i) => {
+        const li = document.createElement('li');
+        li.className = 'glass p-3';
+        const pct = Math.round((x.total/10)*100);
+        li.innerHTML = `
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-white/5 flex items-center justify-center">
+                <i data-lucide="${x.icon}" class="w-4 h-4 ${x.color}"></i>
+              </div>
+              <div>
+                <div class="text-sm font-bold">${i+1}位：${x.name}</div>
+                <div class="h-1.5 w-44 md:w-56 bg-white/10 rounded-full overflow-hidden mt-1">
+                  <div class="h-full bg-gradient-to-r from-sky-400 via-emerald-400 to-pink-400" style="width:${Math.min(100,pct)}%"></div>
+                </div>
+              </div>
+            </div>
+            <div class="text-right">
+              <div class="text-xs text-white/60">総合</div>
+              <div class="font-bold">${x.total.toFixed(2)}</div>
+            </div>
+          </div>
+        `;
+        ol.appendChild(li);
+      });
+      if (window.lucide) lucide.createIcons();
+      const highest = list[0]?.name ?? '—';
+      const heroHighest = document.getElementById('heroHighest');
+      if (heroHighest) heroHighest.textContent = highest;
+    }
+
+    function computeAndRender() {
+      renderRanking(computeScores());
+      if (window.motion?.animate) {
+        window.motion.animate('#ranking', { opacity:[0,1], y:[6,0] }, { duration:.3 });
+      }
+      updateTweetLink();
+    }
+
+    // URL share
+    function updateURLParams() {
+      const params = new URLSearchParams(location.search);
+      params.set('t', wToku.value);
+      params.set('b', wBi.value);
+      params.set('u', wUtsuwa.value);
+      params.set('c', wChikara.value);
+      history.replaceState(null, '', `${location.pathname}?${params.toString()}${location.hash}`);
+    }
+    function applyURLParams() {
+      const q = new URLSearchParams(location.search);
+      const t = q.get('t'), b = q.get('b'), u = q.get('u'), c = q.get('c');
+      if (t && b && u && c) { wToku.value = t; wBi.value = b; wUtsuwa.value = u; wChikara.value = c; }
+      updateLabels();
+    }
+
+    document.getElementById('computeBtn')?.addEventListener('click', computeAndRender);
+
+    document.getElementById('shareBtn')?.addEventListener('click', async () => {
+      const url = location.href;
+      try {
+        await navigator.clipboard.writeText(url);
+        alert('現在の重みと結果のリンクをコピーしました！');
+      } catch {
+        prompt('コピーできない場合は手動でコピーしてください:', url);
+      }
+    });
+
+    // Tweet intent
+    const tweetBtn = document.getElementById('tweetIntent');
+    function updateTweetLink() {
+      const list = computeScores();
+      const winner = list[0]?.name ?? '—';
+      const q = new URLSearchParams(location.search).toString();
+      const text = `#北斗の拳 特集｜あなたの「最高の漢」は ${winner}！\n重みをチューニングして結果を共有しよう。`;
+      const url = `${location.origin}${location.pathname}?${q}#value-lab`;
+      const intent = `https://x.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
+      if (tweetBtn) tweetBtn.href = intent;
+    }
+
+    // Init
+    applyURLParams();
+    computeAndRender();
+    window.addEventListener('popstate', () => {
+      applyURLParams();
+      computeAndRender();
+    });
+    [wToku,wBi,wUtsuwa,wChikara].forEach(s => s?.addEventListener('input', () => {
+      updateTweetLink();
+    }));
+  </script>
+</body>
+</html>
